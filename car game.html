@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Modification Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #222;
+            color: white;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .garage {
+            margin-top: 30px;
+        }
+
+        .car {
+            position: relative;
+            width: 300px;
+            height: 120px;
+            margin: 30px auto;
+        }
+
+        .body {
+            width: 220px;
+            height: 60px;
+            background: red;
+            border-radius: 20px;
+            position: absolute;
+            top: 30px;
+            left: 40px;
+        }
+
+        .roof {
+            width: 120px;
+            height: 40px;
+            background: red;
+            border-radius: 20px 20px 0 0;
+            position: absolute;
+            top: 0;
+            left: 90px;
+        }
+
+        .wheel {
+            width: 50px;
+            height: 50px;
+            background: black;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .wheel1 { left: 50px; }
+        .wheel2 { right: 50px; }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚗 Car Modification Game</h1>
+
+<div class="garage">
+    <div class="car">
+        <div class="roof" id="roof"></div>
+        <div class="body" id="body"></div>
+        <div class="wheel wheel1" id="wheel1"></div>
+        <div class="wheel wheel2" id="wheel2"></div>
+    </div>
+
+    <h2>Customize Your Car</h2>
+
+    <button onclick="changeColor('red')">Red</button>
+    <button onclick="changeColor('blue')">Blue</button>
+    <button onclick="changeColor('lime')">Green</button>
+    <button onclick="changeColor('yellow')">Yellow</button>
+
+    <br><br>
+
+    <button onclick="changeWheel('black')">Black Wheels</button>
+    <button onclick="changeWheel('silver')">Silver Wheels</button>
+    <button onclick="changeWheel('gold')">Gold Wheels</button>
+
+    <br><br>
+
+    <button onclick="sportMode()">Sport Body</button>
+    <button onclick="normalMode()">Normal Body</button>
+</div>
+
+<script>
+function changeColor(color) {
+    document.getElementById("body").style.background = color;
+    document.getElementById("roof").style.background = color;
+}
+
+function changeWheel(color) {
+    document.getElementById("wheel1").style.background = color;
+    document.getElementById("wheel2").style.background = color;
+}
+
+function sportMode() {
+    document.getElementById("body").style.height = "45px";
+    document.getElementById("body").style.top = "45px";
+}
+
+function normalMode() {
+    document.getElementById("body").style.height = "60px";
+    document.getElementById("body").style.top = "30px";
+}
+</script>
+
+</body>
+</html>
